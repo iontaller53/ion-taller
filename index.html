@@ -1,1 +1,784 @@
-<h1>Hola ION-Taller</h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1116">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ION-Taller</title>
+<style>
+:root{--bg:#0b1116;--card:#131c24;--card2:#192630;--line:#26394a;--txt:#e9f2f6;--muted:#8fa5b3;--teal:#2ec4c9;--green:#39e639;--red:#ff6b6b;--amber:#ffb84d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Arial,Helvetica,sans-serif;font-size:16px}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#0e1820;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.top img{width:42px;height:42px;border-radius:50%}
+header.top b{font-size:19px;color:var(--teal)}
+header.top small{display:block;color:var(--muted);font-size:12px}
+main{max-width:720px;margin:0 auto;padding:12px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+h2{margin:4px 0 10px;font-size:18px;color:var(--teal)}
+h3{margin:0 0 8px;font-size:15px;color:var(--green)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0e161d;color:var(--txt);font-size:16px;font-family:inherit}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.btn{display:block;width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:16px;font-weight:bold;margin-top:8px;cursor:pointer}
+.btn.primary{background:var(--teal);color:#04202a;border-color:var(--teal)}
+.btn.green{background:var(--green);color:#052005;border-color:var(--green)}
+.btn.danger{background:#3a1a1a;color:var(--red);border-color:#6b2c2c}
+.btn.small{padding:8px 10px;font-size:14px;width:auto;display:inline-block;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.muted{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:bold}
+.b-ok{background:#12381c;color:var(--green)}.b-pen{background:#3b2f12;color:var(--amber)}.b-par{background:#12313b;color:var(--teal)}.b-anu{background:#3a1a1a;color:var(--red)}
+.inv{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.inv:last-child{border-bottom:0}
+.inv .l b{display:block}.inv .l span{color:var(--muted);font-size:13px}
+.inv .r{text-align:right}
+.line{display:grid;grid-template-columns:1fr 86px 30px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.line small{color:var(--muted);display:block}
+.line input{padding:8px}
+.x{background:none;border:0;color:var(--red);font-size:22px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;padding:4px 0}
+.tot.big{font-size:20px;font-weight:bold;color:var(--green);border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0e1820;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.tabs button{flex:1;padding:14px 4px;background:none;border:0;color:var(--muted);font-size:15px;font-weight:bold}
+nav.tabs button.on{color:var(--teal);box-shadow:inset 0 3px 0 var(--teal)}
+.banner{max-width:720px;margin:8px auto 0;padding:0 12px}
+.banner div{padding:9px 12px;border-radius:9px;margin-bottom:6px;font-size:14px}
+.warn{background:#3b2f12;color:var(--amber)}.err{background:#3a1a1a;color:var(--red)}.info{background:#12313b;color:var(--teal)}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.modal.hidden{display:none}
+.sheet{background:var(--card);border-radius:16px 16px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;padding:16px;border:1px solid var(--line)}
+.sheet h2{margin-top:0}
+.pick{padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.pick b{display:block}.pick span{color:var(--muted);font-size:13px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:#1d2d3a;border:1px solid var(--teal);color:var(--txt);padding:11px 14px;border-radius:10px;z-index:30;display:none;text-align:center}
+#invImg{width:100%;border-radius:8px;background:#fff;display:block}
+#printArea{display:none}
+pre.diag{white-space:pre-wrap;font-size:12px;color:var(--muted);margin:0}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important}#printArea img{width:100%}html,body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><img src="icon-192.png" alt=""><div><b>ION-Taller</b><small id="hdrSub"></small></div></header>
+<div class="banner" id="banner"></div>
+<main>
+  <section id="v-list" class="view on">
+    <div class="card" id="summary"></div>
+    <input id="q" placeholder="Buscar por número o cliente" style="margin-bottom:10px">
+    <div class="card" id="list"></div>
+  </section>
+
+  <section id="v-new" class="view">
+    <div id="noCat" class="card" style="display:none"></div>
+    <div id="formWrap">
+      <div class="card">
+        <h2>Nueva factura <small class="muted" id="nextNo"></small></h2>
+        <label>Cliente</label><input id="f_cliente" list="dl_clients" autocomplete="off" placeholder="Nombre del cliente">
+        <datalist id="dl_clients"></datalist>
+        <label>Teléfono (opcional)</label><input id="f_tel" inputmode="tel" placeholder="+53 ...">
+        <div class="row"><div><label>Fecha</label><input id="f_fecha" type="date"></div>
+        <div><label>Horas trabajadas</label><input id="f_horas" inputmode="decimal" placeholder="0"></div></div>
+        <label>Descripción del trabajo</label><textarea id="f_desc" placeholder="Qué se hizo"></textarea>
+      </div>
+      <div class="card"><h3>Materiales</h3><div id="matLines"></div><button class="btn" id="addMat" type="button">+ Añadir material</button></div>
+      <div class="card"><h3>Uso de equipos</h3><div id="eqLines"></div><button class="btn" id="addEq" type="button">+ Añadir equipo</button></div>
+      <div class="card"><h3>Precio y cobro</h3>
+        <div class="row"><div><label>Precio cerrado (opcional)</label><input id="f_cerrado" inputmode="decimal" placeholder="0"></div>
+        <div><label>Descuento (opcional)</label><input id="f_descuento" inputmode="decimal" placeholder="0"></div></div>
+        <label>Estado de cobro</label>
+        <select id="f_estado"><option>Pendiente</option><option>Cobrada</option><option>Parcial</option></select>
+        <div id="cobroBox" style="display:none"><div class="row"><div><label>Importe cobrado</label><input id="f_cobrado" inputmode="decimal"></div>
+        <div><label>Fecha del cobro</label><input id="f_fcobro" type="date"></div></div></div>
+        <label>Nota al pie (opcional)</label><textarea id="f_nota" placeholder="Ej.: garantía de 30 días"></textarea>
+      </div>
+      <div class="card" id="totals"></div>
+      <button class="btn green" id="emit" type="button">Guardar y generar factura</button>
+      <button class="btn" id="clearDraft" type="button">Limpiar formulario</button>
+    </div>
+  </section>
+
+  <section id="v-inv" class="view">
+    <div class="card"><img id="invImg" alt="Factura"></div>
+    <div class="grid2">
+      <button class="btn primary" id="aShare" type="button">Compartir PDF</button>
+      <button class="btn" id="aShareImg" type="button">Compartir imagen</button>
+      <button class="btn" id="aPdf" type="button">Descargar PDF</button>
+      <button class="btn" id="aPrint" type="button">Imprimir</button>
+    </div>
+    <button class="btn green" id="aCobro" type="button">Registrar cobro</button>
+    <button class="btn danger" id="aAnular" type="button">Anular factura</button>
+    <button class="btn" id="aBack" type="button">Volver a la lista</button>
+  </section>
+
+  <section id="v-set" class="view">
+    <div class="card" id="catInfo"></div>
+    <div class="card"><h3>Con Excel (por USB)</h3>
+      <button class="btn primary" id="sImport" type="button">Importar catálogo de Excel</button>
+      <input id="fileCat" type="file" style="display:none">
+      <button class="btn green" id="sExport" type="button">Exportar registro para Excel</button>
+      <p class="muted" id="expInfo"></p>
+    </div>
+    <div class="card"><h3>Respaldo</h3>
+      <p class="muted">Guarda una copia completa y pásala a la PC. Si borras los datos de Chrome o pierdes el teléfono, solo se recupera lo que hayas respaldado.</p>
+      <button class="btn" id="sBackup" type="button">Descargar respaldo completo</button>
+      <button class="btn" id="sRestore" type="button">Restaurar respaldo</button>
+      <input id="fileBak" type="file" style="display:none">
+    </div>
+    <div class="card"><h3>Pruebas</h3>
+      <p class="muted">Carga datos inventados para probar la app sin afectar tu contabilidad. Todo lo de prueba queda marcado como PRUEBA.</p>
+      <button class="btn" id="sDemo" type="button">Cargar datos de ejemplo</button>
+      <button class="btn danger" id="sWipe" type="button">Borrar todos los datos</button>
+    </div>
+    <div class="card"><h3>Diagnóstico</h3><p class="muted" id="verInfo"></p><pre class="diag" id="diag"></pre></div>
+  </section>
+</main>
+<nav class="tabs">
+  <button data-v="list" class="on">Facturas</button>
+  <button data-v="new">+ Nueva</button>
+  <button data-v="set">Ajustes</button>
+</nav>
+<div id="modal" class="modal hidden"><div class="sheet"><h2 id="mTitle"></h2><div id="mBody"></div><div id="mBtns"></div></div></div>
+<div id="toast"></div>
+<div id="printArea"><img id="printImg" alt=""></div>
+
+<script>
+(function () {
+'use strict';
+var APP_VERSION = '1.0.0';
+var BIZ = { name: 'ION-Taller', phone: '+53 51062588' };
+var KEY = 'iontaller_data_v1', DKEY = 'iontaller_draft_v1';
+var errlog = [];
+
+/* ---------- utilidades ---------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function round2(x) { return Math.round((x + 1e-9) * 100) / 100; }
+function roundN(x, n) { var f = Math.pow(10, n); return Math.round((x + 1e-12) * f) / f; }
+function pad(n, l) { var s = String(n); while (s.length < l) s = '0' + s; return s; }
+function money(n) {
+  n = round2(n || 0); var neg = n < 0; var p = Math.abs(n).toFixed(2).split('.');
+  p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg ? '-' : '') + p[0] + '.' + p[1];
+}
+function qtyTxt(q) { return String(roundN(q, 4)); }
+function todayISO() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2); }
+function stamp() { var d = new Date(); return d.getFullYear() + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) + '-' + pad(d.getHours(), 2) + pad(d.getMinutes(), 2); }
+function fmtDate(iso) { if (!iso) return ''; var p = String(iso).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : iso; }
+function toNum(v) { if (typeof v === 'number') return isFinite(v) ? v : 0; var s = String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.'); var n = parseFloat(s); return isFinite(n) ? n : 0; }
+function uid() {
+  var a = new Uint8Array(8);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var i = 0; i < 8; i++) a[i] = Math.floor(Math.random() * 256);
+  var s = ''; for (var j = 0; j < 8; j++) s += ('0' + a[j].toString(16)).slice(-2);
+  return 'u' + Date.now().toString(36) + s;
+}
+function clean(v) { return String(v == null ? '' : v).replace(/[;\r\n"]/g, ' ').replace(/\s+/g, ' ').trim(); }
+var toastT = null;
+function toast(m) { var t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, 3500); }
+function logErr(m) { errlog.push(new Date().toTimeString().slice(0, 8) + ' ' + m); if (errlog.length > 20) errlog.shift(); renderDiag(); }
+window.addEventListener('error', function (e) { logErr((e.message || 'error') + ' (línea ' + (e.lineno || '?') + ')'); });
+window.addEventListener('unhandledrejection', function (e) { logErr('promesa: ' + ((e.reason && e.reason.message) || e.reason)); });
+
+/* ---------- estado ---------- */
+function emptyState() { return { v: 1, mode: 'REAL', catalog: null, invoices: [], nextNum: 0, lastExport: null }; }
+function loadState() {
+  try { var s = localStorage.getItem(KEY); if (s) { var o = JSON.parse(s); if (o && o.v === 1 && Array.isArray(o.invoices)) return o; } } catch (e) { }
+  return emptyState();
+}
+var state = loadState();
+function saveState() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+  catch (e) { logErr('no se pudo guardar: ' + e.message); toast('ERROR: no se pudo guardar los datos (almacenamiento lleno). Exporta y libera espacio.'); return false; }
+}
+function newDraft() { return { cliente: '', tel: '', fecha: todayISO(), desc: '', horas: '', mats: [], eqs: [], cerrado: '', descuento: '', estado: 'Pendiente', cobrado: '', fcobro: todayISO(), nota: '' }; }
+function loadDraft() { try { var s = localStorage.getItem(DKEY); if (s) { var o = JSON.parse(s); if (o && o.mats) return o; } } catch (e) { } return newDraft(); }
+var draft = loadDraft();
+function saveDraft() { try { localStorage.setItem(DKEY, JSON.stringify(draft)); } catch (e) { } }
+
+/* ---------- cálculos ---------- */
+function calcInv(inv) {
+  var mo = round2(toNum(inv.horas) * toNum(inv.tarifa)), mat = 0, eq = 0, i;
+  for (i = 0; i < inv.mats.length; i++) mat += toNum(inv.mats[i].qty) * toNum(inv.mats[i].precio);
+  for (i = 0; i < inv.eqs.length; i++) eq += toNum(inv.eqs[i].usos) * toNum(inv.eqs[i].cuota);
+  mat = round2(mat); eq = round2(eq);
+  var calc = round2(mo + mat + eq), cerr = toNum(inv.cerrado);
+  var bruto = cerr > 0 ? round2(cerr) : calc;
+  var desc = round2(toNum(inv.descuento)), neto = round2(bruto - desc);
+  var cobrado = 0, extra = 0, prop = 0;
+  (inv.cobros || []).forEach(function (c) { cobrado += toNum(c.importe); extra += toNum(c.descExtra); prop += toNum(c.propina); });
+  cobrado = round2(cobrado); extra = round2(extra);
+  var saldo = inv.anulada ? 0 : round2(neto - cobrado - extra);
+  if (saldo < 0.005) saldo = 0;
+  var estado = inv.anulada ? 'Anulada' : (saldo <= 0 ? 'Cobrada' : (cobrado > 0 ? 'Parcial' : 'Pendiente'));
+  return { mo: mo, mat: mat, eq: eq, calc: calc, bruto: bruto, desc: desc, neto: neto, cobrado: cobrado, extra: extra, propina: prop, saldo: saldo, estado: estado, cerrado: cerr > 0 };
+}
+function stockEst(id) {
+  var cat = state.catalog; if (!cat) return 0;
+  var m = null; for (var i = 0; i < cat.mats.length; i++) if (cat.mats[i].id === id) { m = cat.mats[i]; break; }
+  if (!m) return 0;
+  var sold = 0;
+  state.invoices.forEach(function (inv) {
+    if (inv.anulada || inv.prefijo !== cat.prefijo || inv.n <= cat.ultima) return;
+    inv.mats.forEach(function (l) { if (l.id === id) sold += toNum(l.qty); });
+  });
+  return roundN(m.stock - sold, 4);
+}
+function maxUsed(prefijo) { var mx = 0; state.invoices.forEach(function (i) { if (i.prefijo === prefijo && i.n > mx) mx = i.n; }); return mx; }
+
+/* ---------- modales ---------- */
+var modalResolve = null;
+function openModal(o) {
+  return new Promise(function (res) {
+    modalResolve = res;
+    $('mTitle').textContent = o.title || ''; $('mBody').innerHTML = o.body || '';
+    var b = $('mBtns'); b.innerHTML = '';
+    (o.buttons || []).forEach(function (bt) {
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = bt.t;
+      x.className = 'btn' + (bt.primary ? ' primary' : '') + (bt.danger ? ' danger' : '');
+      x.onclick = function () { if (bt.check && !bt.check()) return; closeModal(bt.v); };
+      b.appendChild(x);
+    });
+    $('modal').classList.remove('hidden');
+    if (o.onOpen) o.onOpen($('mBody'));
+  });
+}
+function closeModal(v) { $('modal').classList.add('hidden'); var r = modalResolve; modalResolve = null; if (r) r(v); }
+function confirmBox(title, msg, okText, danger) {
+  return openModal({ title: title, body: '<p style="white-space:pre-line">' + esc(msg) + '</p>', buttons: [{ t: 'Cancelar', v: false }, { t: okText || 'Aceptar', v: true, primary: !danger, danger: !!danger }] });
+}
+function infoBox(title, msg) { return openModal({ title: title, body: '<p style="white-space:pre-line">' + esc(msg) + '</p>', buttons: [{ t: 'Entendido', v: true, primary: true }] }); }
+function pickBox(title, items, render) {
+  var body = '<input id="pkQ" placeholder="Buscar..." autocomplete="off"><div id="pkL" style="margin-top:8px"></div>';
+  return openModal({
+    title: title, body: body, buttons: [{ t: 'Cancelar', v: null }],
+    onOpen: function () {
+      function draw() {
+        var q = $('pkQ').value.toLowerCase(), h = '', n = 0;
+        items.forEach(function (it) { var txt = (it.id + ' ' + it.desc).toLowerCase(); if (!q || txt.indexOf(q) >= 0) { n++; h += '<div class="pick" data-id="' + esc(it.id) + '">' + render(it) + '</div>'; } });
+        $('pkL').innerHTML = h || '<p class="muted">Sin resultados.</p>';
+      }
+      $('pkQ').oninput = draw; draw();
+      $('pkL').onclick = function (e) { var t = e.target; while (t && t !== this && !t.getAttribute('data-id')) t = t.parentNode; if (t && t.getAttribute) { var id = t.getAttribute('data-id'); if (id) closeModal(id); } };
+    }
+  });
+}
+
+/* ---------- catálogo ---------- */
+function parseCatalog(text) {
+  text = text.replace(/^\uFEFF/, '');
+  var lines = text.split(/\r?\n/), cat = { fecha: '', prefijo: '', tarifa: 0, desde: 0, hasta: 0, ultima: 0, mats: [], eqs: [], clients: [] };
+  var ok = false, errs = [], i, p, k, n;
+  for (i = 0; i < lines.length; i++) {
+    var ln = lines[i]; if (!ln.trim()) continue;
+    p = ln.split(';'); k = p[0].trim().toUpperCase(); n = i + 1;
+    if (k === 'ION-CATALOGO') { if (String(p[1]).trim() !== '1') errs.push('Versión de formato no soportada'); ok = true; }
+    else if (k === 'FECHA') cat.fecha = (p[1] || '').trim();
+    else if (k === 'PREFIJO') cat.prefijo = (p[1] || '').trim();
+    else if (k === 'TARIFA_HORA') cat.tarifa = toNum(p[1]);
+    else if (k === 'RESERVA') { cat.desde = parseInt(p[1], 10) || 0; cat.hasta = parseInt(p[2], 10) || 0; }
+    else if (k === 'ULTIMA_IMPORTADA') cat.ultima = parseInt(p[1], 10) || 0;
+    else if (k === 'MAT') {
+      var pr = toNum(p[4]), st = toNum(p[5]);
+      if (!p[1] || !p[1].trim() || !(pr >= 0)) errs.push('Línea ' + n + ': material inválido'); else cat.mats.push({ id: p[1].trim(), desc: (p[2] || '').trim(), unit: (p[3] || '').trim(), precio: round2(pr), stock: st });
+    } else if (k === 'EQ') {
+      var cu = toNum(p[3]);
+      if (!p[1] || !p[1].trim()) errs.push('Línea ' + n + ': equipo inválido'); else cat.eqs.push({ id: p[1].trim(), desc: (p[2] || '').trim(), cuota: round2(cu) });
+    } else if (k === 'CLI') { if (p[1] && p[1].trim()) cat.clients.push({ nombre: p[1].trim(), tel: (p[2] || '').trim() }); }
+  }
+  if (!ok) errs.unshift('No es un archivo de catálogo de ION-Taller (falta la línea ION-CATALOGO).');
+  if (ok) {
+    if (!cat.prefijo) errs.push('Falta PREFIJO');
+    if (!(cat.tarifa > 0)) errs.push('Falta TARIFA_HORA');
+    if (!(cat.desde > 0 && cat.hasta >= cat.desde)) errs.push('RESERVA de números no válida');
+  }
+  return { cat: cat, errs: errs };
+}
+function applyCatalog(cat, prueba) {
+  return new Promise(function (resolve) {
+    var cur = state.catalog, nn = cat.desde, msg;
+    var p0 = Promise.resolve(true);
+    if (!prueba && state.mode === 'PRUEBA') {
+      p0 = confirmBox('Datos de prueba', 'Hay datos de PRUEBA en la app. Al importar el catálogo real se BORRARÁN esas facturas de prueba. ¿Continuar?', 'Borrar y continuar', true).then(function (ok) { if (ok) { state.invoices = []; state.mode = 'REAL'; state.catalog = null; cur = null; } return ok; });
+    }
+    p0.then(function (ok) {
+      if (!ok) return resolve(false);
+      if (!prueba && cur && cur.prefijo === cat.prefijo) {
+        var mu = maxUsed(cat.prefijo);
+        if (cat.desde === cur.desde && cat.hasta >= cur.hasta) nn = state.nextNum;
+        else if (cat.desde > mu) nn = cat.desde;
+        else { infoBox('Catálogo rechazado', 'La reserva de números del catálogo (' + cat.desde + ' a ' + cat.hasta + ') se solapa con facturas ya emitidas (la última fue ' + mu + '). Pide a Excel una reserva nueva.'); return resolve(false); }
+      }
+      if (nn < cat.desde || nn > cat.hasta + 1) nn = cat.desde;
+      state.catalog = cat; state.nextNum = nn; state.mode = prueba ? 'PRUEBA' : 'REAL';
+      if (!saveState()) return resolve(false);
+      msg = 'Materiales: ' + cat.mats.length + '\nEquipos: ' + cat.eqs.length + '\nClientes: ' + cat.clients.length + '\nTarifa por hora: ' + money(cat.tarifa) + '\nNúmeros reservados: ' + cat.prefijo + pad(cat.desde, 4) + ' a ' + pad(cat.hasta, 4) + '\nPróxima factura: ' + cat.prefijo + pad(nn, 4);
+      infoBox(prueba ? 'Datos de ejemplo cargados' : 'Catálogo importado', msg).then(function () { resolve(true); });
+    });
+  });
+}
+function demoCatalog() {
+  return {
+    fecha: todayISO(), prefijo: 'PRUEBA-', tarifa: 250, desde: 1, hasta: 30, ultima: 0,
+    mats: [
+      { id: 'MAT-T01', desc: 'Módulo de carga (prueba)', unit: 'u', precio: 700, stock: 20 },
+      { id: 'MAT-T02', desc: 'Cable de cobre fino (prueba)', unit: 'm', precio: 45.5, stock: 8 },
+      { id: 'MAT-T03', desc: 'Estaño en rollo (prueba)', unit: 'rollo', precio: 1250, stock: 1 },
+      { id: 'MAT-T04', desc: 'Celda 18650 recuperada (prueba)', unit: 'u', precio: 650, stock: 0 }
+    ],
+    eqs: [{ id: 'EQ-T1', desc: 'Soldador (prueba)', cuota: 46 }, { id: 'EQ-T2', desc: 'Multímetro (prueba)', cuota: 25 }],
+    clients: [{ nombre: 'Cliente de prueba', tel: '+53 50000000' }]
+  };
+}
+
+/* ---------- navegación ---------- */
+var curView = 'list', curInv = null;
+function show(v) {
+  curView = v;
+  ['list', 'new', 'inv', 'set'].forEach(function (x) { $('v-' + x).classList.toggle('on', x === v); });
+  var tabs = document.querySelectorAll('nav.tabs button');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-v') === (v === 'inv' ? 'list' : v));
+  if (v === 'list') renderList(); if (v === 'new') renderForm(); if (v === 'set') renderSettings();
+  window.scrollTo(0, 0);
+}
+function renderHeader() {
+  var s = BIZ.phone;
+  if (state.catalog) s += ' · ' + (state.mode === 'PRUEBA' ? 'MODO PRUEBA' : 'Catálogo ' + fmtDate(state.catalog.fecha));
+  $('hdrSub').textContent = s;
+  var b = '';
+  if (state.mode === 'PRUEBA') b += '<div class="err"><b>MODO PRUEBA:</b> lo que hagas aquí no es contabilidad real.</div>';
+  var cat = state.catalog;
+  if (cat) {
+    var rem = cat.hasta - state.nextNum + 1;
+    if (rem <= 0) b += '<div class="err"><b>Sin números de factura.</b> Importa un catálogo nuevo de Excel.</div>';
+    else if (rem <= 5) b += '<div class="warn">Quedan solo <b>' + rem + '</b> números de factura. Pide una reserva nueva a Excel.</div>';
+  }
+  var pend = state.invoices.filter(function (i) { return !i.exported; }), oldest = null;
+  pend.forEach(function (i) { var t = new Date(i.creada).getTime(); if (isFinite(t) && (oldest === null || t < oldest)) oldest = t; });
+  if (pend.length && oldest !== null && (Date.now() - oldest) > 72000000) {
+    b += '<div class="warn">Tienes <b>' + pend.length + '</b> factura(s) sin exportar desde hace más de un día. Ve a Ajustes → Exportar registro.</div>';
+  }
+  $('banner').innerHTML = b;
+}
+
+/* ---------- lista ---------- */
+function badge(e) { var c = { Cobrada: 'b-ok', Pendiente: 'b-pen', Parcial: 'b-par', Anulada: 'b-anu' }[e] || 'b-pen'; return '<span class="badge ' + c + '">' + e + '</span>'; }
+function renderList() {
+  renderHeader();
+  var today = todayISO(), fact = 0, cobH = 0, porCobrar = 0, cnt = 0;
+  state.invoices.forEach(function (inv) {
+    var c = calcInv(inv); if (inv.anulada) return;
+    porCobrar += c.saldo;
+    if (inv.fecha === today) { fact += c.neto; cnt++; }
+    (inv.cobros || []).forEach(function (co) { if (co.fecha === today) cobH += toNum(co.importe) + toNum(co.propina); });
+  });
+  $('summary').innerHTML = '<h2>Hoy</h2><div class="tot"><span>Facturado (' + cnt + ')</span><b>' + money(fact) + '</b></div><div class="tot"><span>Cobrado hoy</span><b>' + money(cobH) + '</b></div><div class="tot"><span>Por cobrar (total)</span><b style="color:var(--amber)">' + money(porCobrar) + '</b></div>';
+  var q = $('q').value.toLowerCase(), arr = state.invoices.slice().sort(function (a, b) { return a.prefijo === b.prefijo ? b.n - a.n : (a.creada < b.creada ? 1 : -1); });
+  var h = '';
+  arr.forEach(function (inv) {
+    if (q && (inv.numero + ' ' + inv.cliente).toLowerCase().indexOf(q) < 0) return;
+    var c = calcInv(inv);
+    h += '<div class="inv" data-u="' + esc(inv.uuid) + '"><div class="l"><b>' + esc(inv.numero) + '</b><span>' + esc(inv.cliente) + ' · ' + fmtDate(inv.fecha) + '</span></div><div class="r"><b>' + money(c.neto) + '</b><br>' + badge(c.estado) + (c.saldo > 0 && c.cobrado > 0 ? '<br><span class="muted">debe ' + money(c.saldo) + '</span>' : '') + '</div></div>';
+  });
+  $('list').innerHTML = h || '<p class="muted">Aún no hay facturas. Crea la primera en "+ Nueva".</p>';
+}
+
+/* ---------- formulario ---------- */
+function readForm() {
+  draft.cliente = $('f_cliente').value; draft.tel = $('f_tel').value; draft.fecha = $('f_fecha').value; draft.desc = $('f_desc').value;
+  draft.horas = $('f_horas').value; draft.cerrado = $('f_cerrado').value; draft.descuento = $('f_descuento').value;
+  draft.estado = $('f_estado').value; draft.cobrado = $('f_cobrado').value; draft.fcobro = $('f_fcobro').value; draft.nota = $('f_nota').value;
+  saveDraft();
+}
+function draftAsInv() {
+  var cat = state.catalog || { tarifa: 0, prefijo: '' };
+  return { horas: draft.horas, tarifa: cat.tarifa, mats: draft.mats, eqs: draft.eqs, cerrado: draft.cerrado, descuento: draft.descuento, cobros: [] };
+}
+function renderForm() {
+  renderHeader();
+  var cat = state.catalog;
+  $('noCat').style.display = cat ? 'none' : 'block'; $('formWrap').style.display = cat ? 'block' : 'none';
+  if (!cat) { $('noCat').innerHTML = '<h2>Falta el catálogo</h2><p>Para facturar necesitas importar el catálogo de Excel (Ajustes → Importar catálogo), o cargar datos de ejemplo para probar la app.</p><button class="btn primary" id="goSet" type="button">Ir a Ajustes</button>'; $('goSet').onclick = function () { show('set'); }; return; }
+  $('nextNo').textContent = ' · ' + cat.prefijo + pad(state.nextNum, 4);
+  $('f_cliente').value = draft.cliente; $('f_tel').value = draft.tel; $('f_fecha').value = draft.fecha || todayISO(); $('f_desc').value = draft.desc;
+  $('f_horas').value = draft.horas; $('f_cerrado').value = draft.cerrado; $('f_descuento').value = draft.descuento; $('f_estado').value = draft.estado;
+  $('f_cobrado').value = draft.cobrado; $('f_fcobro').value = draft.fcobro || todayISO(); $('f_nota').value = draft.nota;
+  var dl = '', seen = {};
+  cat.clients.concat(state.invoices.map(function (i) { return { nombre: i.cliente, tel: i.tel }; })).forEach(function (c) { if (c.nombre && !seen[c.nombre]) { seen[c.nombre] = c.tel || ''; dl += '<option value="' + esc(c.nombre) + '">'; } });
+  $('dl_clients').innerHTML = dl; window._cliTel = seen;
+  renderLines(); updateTotals(); toggleCobro();
+}
+function renderLines() {
+  var h = '';
+  draft.mats.forEach(function (l, i) {
+    h += '<div class="line"><div><b>' + esc(l.id) + '</b><small>' + esc(l.desc) + ' · ' + money(l.precio) + ' c/u</small></div><input data-k="mat" data-i="' + i + '" inputmode="decimal" value="' + esc(l.qty) + '" aria-label="Cantidad"><button class="x" data-rm="mat" data-i="' + i + '" type="button" aria-label="Quitar">×</button></div>';
+  });
+  $('matLines').innerHTML = h || '<p class="muted">Sin materiales.</p>';
+  h = '';
+  draft.eqs.forEach(function (l, i) {
+    h += '<div class="line"><div><b>' + esc(l.id) + '</b><small>' + esc(l.desc) + ' · ' + money(l.cuota) + ' por uso · número de usos →</small></div><input data-k="eq" data-i="' + i + '" inputmode="decimal" value="' + esc(l.usos) + '" aria-label="Usos"><button class="x" data-rm="eq" data-i="' + i + '" type="button" aria-label="Quitar">×</button></div>';
+  });
+  $('eqLines').innerHTML = h || '<p class="muted">Sin equipos.</p>';
+}
+function updateTotals() {
+  var inv = draftAsInv(), c = calcInv(inv);
+  var h = '<div class="tot"><span>Mano de obra</span><span>' + money(c.mo) + '</span></div><div class="tot"><span>Materiales</span><span>' + money(c.mat) + '</span></div><div class="tot"><span>Uso de equipos</span><span>' + money(c.eq) + '</span></div>';
+  if (c.cerrado) h += '<div class="tot"><span>Precio cerrado (reemplaza la suma de ' + money(c.calc) + ')</span><span>' + money(c.bruto) + '</span></div>';
+  if (c.desc > 0) h += '<div class="tot"><span>Descuento</span><span>-' + money(c.desc) + '</span></div>';
+  h += '<div class="tot big"><span>TOTAL A COBRAR</span><span>' + money(c.neto) + '</span></div>';
+  $('totals').innerHTML = h;
+}
+function toggleCobro() { $('cobroBox').style.display = ($('f_estado').value === 'Pendiente') ? 'none' : 'block'; }
+function addMaterial() {
+  var cat = state.catalog; if (!cat || !cat.mats.length) { toast('El catálogo no tiene materiales'); return; }
+  pickBox('Añadir material', cat.mats, function (m) {
+    var st = stockEst(m.id);
+    return '<b>' + esc(m.id) + ' · ' + esc(m.desc) + '</b><span>' + money(m.precio) + ' CUP · stock aprox. <b style="color:' + (st <= 0 ? 'var(--red)' : 'var(--green)') + '">' + qtyTxt(st) + '</b> ' + esc(m.unit) + '</span>';
+  }).then(function (id) {
+    if (!id) return;
+    var m = cat.mats.filter(function (x) { return x.id === id; })[0], ex = draft.mats.filter(function (x) { return x.id === id; })[0];
+    if (ex) ex.qty = qtyTxt(toNum(ex.qty) + 1); else draft.mats.push({ id: m.id, desc: m.desc, unit: m.unit, qty: '1', precio: m.precio });
+    saveDraft(); renderLines(); updateTotals();
+  });
+}
+function addEquipo() {
+  var cat = state.catalog; if (!cat || !cat.eqs.length) { toast('El catálogo no tiene equipos'); return; }
+  pickBox('Añadir equipo', cat.eqs, function (e) { return '<b>' + esc(e.id) + ' · ' + esc(e.desc) + '</b><span>' + money(e.cuota) + ' CUP por uso</span>'; }).then(function (id) {
+    if (!id) return;
+    var e = cat.eqs.filter(function (x) { return x.id === id; })[0], ex = draft.eqs.filter(function (x) { return x.id === id; })[0];
+    if (ex) ex.usos = qtyTxt(toNum(ex.usos) + 1); else draft.eqs.push({ id: e.id, desc: e.desc, usos: '1', cuota: e.cuota });
+    saveDraft(); renderLines(); updateTotals();
+  });
+}
+
+/* ---------- emitir factura ---------- */
+function emit() {
+  readForm();
+  var cat = state.catalog; if (!cat) { toast('Importa el catálogo primero'); return; }
+  if (state.nextNum > cat.hasta) { infoBox('Sin números', 'Se acabaron los números de factura reservados. Importa un catálogo nuevo de Excel.'); return; }
+  if (!draft.cliente.trim()) { toast('Falta el nombre del cliente'); $('f_cliente').focus(); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.fecha)) { toast('La fecha no es válida'); return; }
+  var horas = toNum(draft.horas); if (!(horas > 0)) { toast('Las horas trabajadas deben ser mayores que 0'); $('f_horas').focus(); return; }
+  var i, warn = '';
+  for (i = 0; i < draft.mats.length; i++) {
+    var q = toNum(draft.mats[i].qty); if (!(q > 0)) { toast('Cantidad no válida en ' + draft.mats[i].id); return; }
+    var st = stockEst(draft.mats[i].id); if (q > st + 1e-9) warn += draft.mats[i].id + ': stock aprox. ' + qtyTxt(st) + ', pides ' + qtyTxt(q) + '\n';
+  }
+  for (i = 0; i < draft.eqs.length; i++) if (!(toNum(draft.eqs[i].usos) > 0)) { toast('Usos no válidos en ' + draft.eqs[i].id); return; }
+  var inv = {
+    uuid: uid(), prefijo: cat.prefijo, n: state.nextNum, numero: cat.prefijo + pad(state.nextNum, 4), fecha: draft.fecha,
+    cliente: draft.cliente.trim(), tel: draft.tel.trim(), desc: draft.desc.trim(), horas: horas, tarifa: cat.tarifa,
+    mats: draft.mats.map(function (l) { return { id: l.id, desc: l.desc, unit: l.unit, qty: toNum(l.qty), precio: l.precio }; }),
+    eqs: draft.eqs.map(function (l) { return { id: l.id, desc: l.desc, usos: toNum(l.usos), cuota: l.cuota }; }),
+    cerrado: toNum(draft.cerrado), descuento: toNum(draft.descuento), nota: draft.nota.trim(), cobros: [], anulada: false,
+    creada: new Date().toISOString(), prueba: state.mode === 'PRUEBA', exported: false
+  };
+  var c = calcInv(inv);
+  if (!(c.bruto > 0)) { toast('El total de la factura es 0'); return; }
+  if (inv.descuento < 0 || inv.descuento > c.bruto) { toast('El descuento no es válido'); return; }
+  var estado = draft.estado, cob = 0, extra = 0;
+  if (estado === 'Cobrada' || estado === 'Parcial') {
+    cob = draft.cobrado === '' && estado === 'Cobrada' ? c.neto : toNum(draft.cobrado);
+    if (!(cob > 0)) { toast('Escribe el importe cobrado'); $('f_cobrado').focus(); return; }
+    if (cob > c.neto + 0.005) { toast('Lo cobrado no puede superar el total (' + money(c.neto) + '). La propina se registra después con "Registrar cobro".'); return; }
+    if (estado === 'Parcial' && cob >= c.neto - 0.005) { toast('Cobro completo: cambia el estado a Cobrada'); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.fcobro)) { toast('La fecha del cobro no es válida'); return; }
+    if (estado === 'Cobrada' && cob < c.neto - 0.005) extra = round2(c.neto - cob);
+    inv.cobros.push({ uuid: uid(), fecha: draft.fcobro, importe: round2(cob), propina: 0, descExtra: extra });
+  }
+  var c2 = calcInv(inv);
+  var msg = 'Factura ' + inv.numero + '\nCliente: ' + inv.cliente + '\nTotal a cobrar: ' + money(c2.neto) + ' CUP' + '\nCobrado ahora: ' + money(c2.cobrado) + (extra > 0 ? '\nDescuento adicional: ' + money(extra) : '') + '\nPor cobrar: ' + money(c2.saldo) + '\n\nEl número se gasta al guardar y la factura no se puede editar (solo anular).';
+  if (warn) msg = 'ADVERTENCIA de stock:\n' + warn + '\n' + msg;
+  confirmBox('Guardar factura', msg, 'Guardar').then(function (ok) {
+    if (!ok) return;
+    state.invoices.push(inv); state.nextNum = inv.n + 1;
+    if (!saveState()) { state.invoices.pop(); state.nextNum = inv.n; return; }
+    draft = newDraft(); saveDraft();
+    openInvoice(inv.uuid);
+  });
+}
+
+/* ---------- dibujo de la factura, PDF y compartir ---------- */
+var logoImg = null;
+function loadLogo() {
+  return new Promise(function (res) {
+    if (logoImg) return res(logoImg);
+    var im = new Image(); im.onload = function () { logoImg = im; res(im); }; im.onerror = function () { res(null); }; im.src = 'icon-512.png';
+  });
+}
+function wrap(ctx, text, maxW) {
+  var out = [];
+  String(text || '').split('\n').forEach(function (para) {
+    var words = para.split(/\s+/).filter(function (w) { return w; }), cur = '';
+    if (!words.length) { out.push(''); return; }
+    words.forEach(function (w) {
+      while (ctx.measureText(w).width > maxW) {
+        var k = w.length; while (k > 1 && ctx.measureText(w.slice(0, k)).width > maxW) k--;
+        if (cur) { out.push(cur); cur = ''; }
+        out.push(w.slice(0, k)); w = w.slice(k);
+      }
+      var t = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t;
+    });
+    if (cur) out.push(cur);
+  });
+  return out;
+}
+function paintInvoice(ctx, W, H, inv, logo) {
+  var c = calcInv(inv), y, i, F = 'Arial, Helvetica, sans-serif';
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#0b1116'; ctx.fillRect(0, 0, W, 140);
+  if (logo) { ctx.save(); ctx.beginPath(); ctx.arc(80, 70, 52, 0, Math.PI * 2); ctx.clip(); var ss = Math.min(logo.width, logo.height) * 0.97, sx = (logo.width - ss) / 2, sy = (logo.height - ss) / 2; ctx.drawImage(logo, sx, sy, ss, ss, 28, 18, 104, 104); ctx.restore(); }
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#2ec4c9'; ctx.font = 'bold 36px ' + F; ctx.fillText(BIZ.name, 152, 72);
+  ctx.fillStyle = '#cfe3ea'; ctx.font = '18px ' + F; ctx.fillText('Tel: ' + BIZ.phone, 152, 102);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#39e639'; ctx.font = 'bold 20px ' + F; ctx.fillText('FACTURA', W - 36, 52);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 26px ' + F; ctx.fillText(inv.numero, W - 36, 86);
+  ctx.fillStyle = '#cfe3ea'; ctx.font = '16px ' + F; ctx.fillText('Fecha: ' + fmtDate(inv.fecha), W - 36, 112);
+  ctx.textAlign = 'left'; y = 175;
+  ctx.fillStyle = '#555'; ctx.font = 'bold 14px ' + F; ctx.fillText('CLIENTE', 36, y);
+  ctx.fillStyle = '#111'; ctx.font = 'bold 20px ' + F; y += 26; ctx.fillText(inv.cliente, 36, y);
+  if (inv.tel) { ctx.font = '16px ' + F; ctx.fillStyle = '#333'; y += 22; ctx.fillText('Tel: ' + inv.tel, 36, y); }
+  if (inv.desc) {
+    y += 30; ctx.fillStyle = '#555'; ctx.font = 'bold 14px ' + F; ctx.fillText('TRABAJO REALIZADO', 36, y);
+    ctx.fillStyle = '#111'; ctx.font = '16px ' + F;
+    wrap(ctx, inv.desc, W - 72).forEach(function (l) { y += 22; ctx.fillText(l, 36, y); });
+  }
+  y += 28;
+  var X1 = 36, XQ = 470, XP = 600, XT = W - 36;
+  ctx.fillStyle = '#0e5560'; ctx.fillRect(36, y, W - 72, 30);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 15px ' + F; ctx.textAlign = 'left'; ctx.fillText('Concepto', X1 + 8, y + 20);
+  ctx.textAlign = 'right'; ctx.fillText('Cant.', XQ, y + 20); ctx.fillText('Precio', XP, y + 20); ctx.fillText('Importe', XT - 8, y + 20);
+  y += 30;
+  var rows = [];
+  if (c.cerrado) rows.push({ t: 'Total acordado por el trabajo', q: '', p: '', a: c.bruto });
+  else {
+    inv.mats.forEach(function (m) { rows.push({ t: m.desc || m.id, q: qtyTxt(m.qty) + (m.unit ? ' ' + m.unit : ''), p: money(m.precio), a: round2(m.qty * m.precio) }); });
+    if (c.mo > 0) rows.push({ t: 'Mano de obra', q: qtyTxt(inv.horas) + ' h', p: money(inv.tarifa), a: c.mo });
+    if (c.eq > 0) rows.push({ t: 'Uso de equipos', q: '', p: '', a: c.eq });
+  }
+  ctx.font = '16px ' + F;
+  rows.forEach(function (r, idx) {
+    var lines = wrap(ctx, r.t, XQ - 36 - 90 - 12), h = Math.max(30, lines.length * 20 + 10);
+    if (idx % 2 === 1) { ctx.fillStyle = '#f1f6f8'; ctx.fillRect(36, y, W - 72, h); }
+    ctx.fillStyle = '#111'; ctx.textAlign = 'left'; lines.forEach(function (l, k) { ctx.fillText(l, X1 + 8, y + 21 + k * 20); });
+    ctx.textAlign = 'right'; ctx.fillText(r.q, XQ, y + 21); ctx.fillText(r.p, XP, y + 21); ctx.fillText(money(r.a), XT - 8, y + 21);
+    y += h;
+  });
+  ctx.strokeStyle = '#9bb'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(36, y + 0.5); ctx.lineTo(W - 36, y + 0.5); ctx.stroke();
+  y += 14; ctx.textAlign = 'right';
+  if (c.desc > 0) { ctx.fillStyle = '#333'; ctx.font = '16px ' + F; y += 14; ctx.fillText('Subtotal: ' + money(c.bruto), XT - 8, y); y += 22; ctx.fillText('Descuento: -' + money(c.desc), XT - 8, y); y += 6; }
+  y += 30; ctx.fillStyle = '#0e5560'; ctx.font = 'bold 26px ' + F; ctx.fillText('TOTAL A COBRAR: ' + money(c.neto) + ' CUP', XT - 8, y);
+  y += 30; ctx.font = '16px ' + F;
+  if (inv.anulada) { ctx.fillStyle = '#c0392b'; ctx.fillText('FACTURA ANULADA', XT - 8, y); }
+  else if (c.saldo <= 0) { ctx.fillStyle = '#1e8e3e'; ctx.font = 'bold 18px ' + F; ctx.fillText('PAGADA', XT - 8, y); }
+  else { ctx.fillStyle = '#333'; if (c.cobrado > 0) { ctx.fillText('Cobrado: ' + money(c.cobrado) + ' CUP', XT - 8, y); y += 24; } ctx.fillStyle = '#b26a00'; ctx.font = 'bold 18px ' + F; ctx.fillText('Pendiente de pago: ' + money(c.saldo) + ' CUP', XT - 8, y); }
+  if (inv.nota) {
+    y += 44; ctx.textAlign = 'left'; ctx.fillStyle = '#555'; ctx.font = 'italic 16px ' + F;
+    wrap(ctx, inv.nota, W - 72).forEach(function (l) { ctx.fillText(l, 36, y); y += 22; });
+    y -= 22;
+  }
+  if (inv.anulada || inv.prueba) {
+    ctx.save(); ctx.translate(W / 2, Math.max(H, y + 60) / 2); ctx.rotate(-Math.PI / 6); ctx.globalAlpha = 0.13; ctx.textAlign = 'center';
+    ctx.fillStyle = inv.anulada ? '#c0392b' : '#666'; ctx.font = 'bold 130px ' + F; ctx.fillText(inv.anulada ? 'ANULADA' : 'PRUEBA', 0, 40); ctx.restore();
+  }
+  return y;
+}
+function renderInvoiceCanvas(inv) {
+  return loadLogo().then(function (logo) {
+    var W = 794, SC = 2, tmp = document.createElement('canvas'); tmp.width = W * SC; tmp.height = 4000 * SC;
+    var tc = tmp.getContext('2d'); tc.scale(SC, SC); var endY = paintInvoice(tc, W, 4000, inv, logo);
+    var H = Math.max(1123, Math.ceil(endY + 70)), cv = document.createElement('canvas'); cv.width = W * SC; cv.height = H * SC;
+    var cx = cv.getContext('2d'); cx.scale(SC, SC); paintInvoice(cx, W, H, inv, logo); return cv;
+  });
+}
+function dataUrlToBytes(u) { var b = atob(u.split(',')[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+function buildPdf(jpg, w, h) {
+  var enc = new TextEncoder(), parts = [], off = [], pos = 0;
+  function push(x) { var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); pos += b.length; }
+  var PW = 595.28, PH = PW * h / w;
+  push('%PDF-1.4\n');
+  off[1] = pos; push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  off[2] = pos; push('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  off[3] = pos; push('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW.toFixed(2) + ' ' + PH.toFixed(2) + '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+  off[4] = pos; push('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n'); push(jpg); push('\nendstream\nendobj\n');
+  var content = 'q ' + PW.toFixed(2) + ' 0 0 ' + PH.toFixed(2) + ' 0 0 cm /Im0 Do Q';
+  off[5] = pos; push('5 0 obj\n<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream\nendobj\n');
+  var xp = pos, x = 'xref\n0 6\n0000000000 65535 f \n';
+  for (var i = 1; i <= 5; i++) x += pad(off[i], 10) + ' 00000 n \n';
+  push(x); push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xp + '\n%%EOF\n');
+  return new Blob(parts, { type: 'application/pdf' });
+}
+var cache = { uuid: null };
+function prepareFiles(inv) {
+  return renderInvoiceCanvas(inv).then(function (cv) {
+    var url = cv.toDataURL('image/jpeg', 0.92), bytes = dataUrlToBytes(url);
+    var pdf = buildPdf(bytes, cv.width, cv.height), nm = 'Factura_' + inv.numero;
+    var res = { uuid: inv.uuid, url: url, pdf: pdf, pdfFile: null, imgFile: null, name: nm };
+    try { res.pdfFile = new File([pdf], nm + '.pdf', { type: 'application/pdf' }); res.imgFile = new File([bytes], nm + '.jpg', { type: 'image/jpeg' }); } catch (e) { }
+    return res;
+  });
+}
+function openInvoice(uuid) {
+  var inv = state.invoices.filter(function (i) { return i.uuid === uuid; })[0]; if (!inv) return;
+  curInv = inv; cache = { uuid: null }; show('inv'); $('invImg').removeAttribute('src');
+  prepareFiles(inv).then(function (r) { if (curInv && curInv.uuid === inv.uuid) { cache = r; $('invImg').src = r.url; } }).catch(function (e) { logErr('factura: ' + e.message); toast('No se pudo dibujar la factura: ' + e.message); });
+  var c = calcInv(inv); $('aCobro').style.display = (!inv.anulada && c.saldo > 0) ? 'block' : 'none'; $('aAnular').style.display = inv.anulada ? 'none' : 'block';
+}
+function download(name, blob) {
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+}
+function needCache() { if (!cache.uuid || !curInv || cache.uuid !== curInv.uuid) { toast('Espera un momento: la factura se está preparando'); return false; } return true; }
+function doShare(file, title) {
+  if (!needCache()) return;
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file], title: title }).catch(function (e) { if (e && e.name !== 'AbortError') { logErr('compartir: ' + e.message); toast('No se pudo compartir. Descargué el archivo; envíalo desde Archivos.'); download(file.name, file); } });
+  } else { toast('Este navegador no permite compartir archivos. Se descarga el archivo.'); if (file) download(file.name, file); }
+}
+
+/* ---------- cobro / anulación ---------- */
+function registerCobro() {
+  var inv = curInv; if (!inv) return; var c = calcInv(inv);
+  if (inv.anulada || c.saldo <= 0) { toast('Esta factura no tiene saldo por cobrar'); return; }
+  var res = null;
+  openModal({
+    title: 'Registrar cobro ' + inv.numero,
+    body: '<p class="muted">Saldo por cobrar: <b>' + money(c.saldo) + '</b> CUP. Si recibes más (propina), el exceso se guarda como propina.</p><label>Importe recibido ahora</label><input id="m_imp" inputmode="decimal" value="' + c.saldo.toFixed(2) + '"><label>Fecha del cobro</label><input id="m_fec" type="date" value="' + todayISO() + '">',
+    buttons: [{ t: 'Cancelar', v: false }, { t: 'Continuar', v: true, primary: true, check: function () { var im = toNum($('m_imp').value), fe = $('m_fec').value; if (!(im > 0)) { toast('Importe no válido'); return false; } if (!/^\d{4}-\d{2}-\d{2}$/.test(fe)) { toast('Fecha no válida'); return false; } res = { imp: im, fec: fe }; return true; } }]
+  }).then(function (ok) {
+    if (!ok || !res) return;
+    var cobro, prop = 0, extra = 0, p = Promise.resolve(true);
+    if (res.imp >= c.saldo - 0.005) { cobro = c.saldo; prop = round2(res.imp - c.saldo); }
+    else {
+      cobro = res.imp;
+      p = confirmBox('Cobro parcial', 'Quedan ' + money(c.saldo - res.imp) + ' CUP por cobrar.\n\nAceptar = perdonar el resto como descuento (la factura queda Cobrada).\nCancelar = dejar el saldo pendiente.', 'Perdonar resto').then(function (yes) { if (yes) extra = round2(c.saldo - res.imp); return true; });
+    }
+    p.then(function () {
+      inv.cobros.push({ uuid: uid(), fecha: res.fec, importe: round2(cobro), propina: prop, descExtra: extra }); inv.exported = false;
+      if (!saveState()) { inv.cobros.pop(); return; }
+      toast('Cobro registrado' + (prop > 0 ? ' (propina ' + money(prop) + ')' : '')); openInvoice(inv.uuid);
+    });
+  });
+}
+function anular() {
+  var inv = curInv; if (!inv || inv.anulada) return;
+  confirmBox('Anular factura', 'Anular ' + inv.numero + '?\n\nEl número no se reutiliza. Al importar en Excel se revertirán el cobro y el stock. Si ya enviaste la factura al cliente, avísale.', 'Anular', true).then(function (ok) {
+    if (!ok) return; inv.anulada = true; inv.anuladaFecha = todayISO(); inv.exported = false;
+    if (!saveState()) { inv.anulada = false; return; } openInvoice(inv.uuid);
+  });
+}
+
+/* ---------- ajustes, exportar, respaldo ---------- */
+function renderSettings() {
+  renderHeader();
+  var cat = state.catalog, h = '<h3>Catálogo</h3>';
+  if (!cat) h += '<p class="muted">Sin catálogo. Impórtalo de Excel o carga datos de ejemplo.</p>';
+  else {
+    var rem = cat.hasta - state.nextNum + 1;
+    h += '<div class="tot"><span>Fecha</span><span>' + fmtDate(cat.fecha) + '</span></div><div class="tot"><span>Modo</span><span>' + (state.mode === 'PRUEBA' ? 'PRUEBA' : 'REAL') + '</span></div><div class="tot"><span>Tarifa por hora</span><span>' + money(cat.tarifa) + '</span></div><div class="tot"><span>Materiales / equipos / clientes</span><span>' + cat.mats.length + ' / ' + cat.eqs.length + ' / ' + cat.clients.length + '</span></div><div class="tot"><span>Números reservados</span><span>' + pad(cat.desde, 4) + ' a ' + pad(cat.hasta, 4) + '</span></div><div class="tot"><span>Próxima factura</span><b>' + (rem > 0 ? cat.prefijo + pad(state.nextNum, 4) : 'AGOTADOS') + '</b></div><div class="tot"><span>Números restantes</span><b style="color:' + (rem <= 5 ? 'var(--amber)' : 'var(--green)') + '">' + Math.max(rem, 0) + '</b></div>';
+  }
+  $('catInfo').innerHTML = h;
+  $('expInfo').textContent = state.invoices.length + ' facturas en la app' + (state.lastExport ? ' · último export: ' + state.lastExport.replace('T', ' ').slice(0, 16) : ' · aún no has exportado');
+  $('verInfo').textContent = 'Versión ' + APP_VERSION + ' · ' + (window.isSecureContext ? 'contexto seguro' : 'SIN contexto seguro') + ' · modo sin conexión: ' + (navigator.serviceWorker && navigator.serviceWorker.controller ? 'activo' : 'aún no activo') + ' · almacenamiento persistente: ' + (window._persisted === true ? 'sí' : window._persisted === false ? 'no' : '?');
+  renderDiag();
+}
+function renderDiag() { var d = $('diag'); if (d) d.textContent = errlog.length ? errlog.join('\n') : 'Sin errores registrados.'; }
+function buildExport() {
+  var L = [['ION-REGISTRO', '1', state.mode, new Date().toISOString().slice(0, 16).replace('T', ' ')].join(';')];
+  state.invoices.forEach(function (inv) {
+    var c = calcInv(inv);
+    L.push(['FAC', inv.uuid, inv.numero, inv.fecha, clean(inv.cliente), clean(inv.tel), clean(inv.desc), roundN(inv.horas, 4), inv.tarifa, c.mo, c.mat, c.eq, toNum(inv.cerrado), toNum(inv.descuento), c.bruto, clean(inv.nota)].join(';'));
+    inv.mats.forEach(function (m) { L.push(['LIN', inv.uuid, inv.numero, m.id, roundN(m.qty, 4), m.precio].join(';')); });
+    inv.eqs.forEach(function (e) { L.push(['EQL', inv.uuid, inv.numero, e.id, roundN(e.usos, 4), e.cuota].join(';')); });
+    (inv.cobros || []).forEach(function (co) { L.push(['COB', co.uuid, inv.numero, co.fecha, co.importe, co.propina || 0, co.descExtra || 0].join(';')); });
+    if (inv.anulada) L.push(['ANU', inv.uuid + '-anu', inv.numero, inv.anuladaFecha || inv.fecha].join(';'));
+  });
+  return L.join('\r\n') + '\r\n';
+}
+function exportRegistro() {
+  if (!state.invoices.length) { toast('No hay facturas para exportar'); return; }
+  download('ION-registro-' + stamp() + '.txt', new Blob([buildExport()], { type: 'text/plain;charset=utf-8' }));
+  state.lastExport = new Date().toISOString(); state.invoices.forEach(function (i) { i.exported = true; }); saveState();
+  infoBox('Registro exportado', 'Se descargó el archivo ION-registro-....txt en la carpeta Descargas. Pásalo a la PC por USB e impórtalo en Excel.\n\nContiene TODAS las facturas de la app; Excel ignora las que ya importó.');
+  renderSettings();
+}
+function backup() {
+  download('ION-respaldo-' + stamp() + '.json', new Blob([JSON.stringify(state)], { type: 'application/json' }));
+  toast('Respaldo descargado. Pásalo a la PC.');
+}
+function readFile(file, cb) { var r = new FileReader(); r.onload = function () { cb(String(r.result)); }; r.onerror = function () { toast('No se pudo leer el archivo'); }; r.readAsText(file, 'UTF-8'); }
+
+/* ---------- eventos ---------- */
+function bind() {
+  var tabs = document.querySelectorAll('nav.tabs button');
+  for (var i = 0; i < tabs.length; i++) tabs[i].onclick = function () { show(this.getAttribute('data-v')); };
+  $('q').oninput = renderList;
+  $('list').onclick = function (e) { var t = e.target; while (t && t !== this && !(t.getAttribute && t.getAttribute('data-u'))) t = t.parentNode; if (t && t.getAttribute && t.getAttribute('data-u')) openInvoice(t.getAttribute('data-u')); };
+  ['f_cliente', 'f_tel', 'f_fecha', 'f_desc', 'f_horas', 'f_cerrado', 'f_descuento', 'f_estado', 'f_cobrado', 'f_fcobro', 'f_nota'].forEach(function (id) {
+    $(id).addEventListener('input', function () { readForm(); updateTotals(); });
+    $(id).addEventListener('change', function () { readForm(); updateTotals(); });
+  });
+  $('f_cliente').addEventListener('change', function () { var t = window._cliTel && window._cliTel[this.value]; if (t && !$('f_tel').value) { $('f_tel').value = t; readForm(); } });
+  $('f_estado').addEventListener('change', function () {
+    toggleCobro(); if ($('f_estado').value === 'Cobrada' && !$('f_cobrado').value) { $('f_cobrado').value = calcInv(draftAsInv()).neto.toFixed(2); readForm(); }
+  });
+  function lineEvents(boxId, key) {
+    $(boxId).addEventListener('input', function (e) { var t = e.target; if (t.getAttribute('data-k')) { var idx = +t.getAttribute('data-i'); if (key === 'mat') draft.mats[idx].qty = t.value; else draft.eqs[idx].usos = t.value; saveDraft(); updateTotals(); } });
+    $(boxId).addEventListener('click', function (e) { var t = e.target; if (t.getAttribute && t.getAttribute('data-rm')) { var idx = +t.getAttribute('data-i'); if (key === 'mat') draft.mats.splice(idx, 1); else draft.eqs.splice(idx, 1); saveDraft(); renderLines(); updateTotals(); } });
+  }
+  lineEvents('matLines', 'mat'); lineEvents('eqLines', 'eq');
+  $('addMat').onclick = addMaterial; $('addEq').onclick = addEquipo; $('emit').onclick = emit;
+  $('clearDraft').onclick = function () { confirmBox('Limpiar formulario', 'Se borrará lo escrito en la factura actual. ¿Seguro?', 'Limpiar', true).then(function (ok) { if (ok) { draft = newDraft(); saveDraft(); renderForm(); } }); };
+  $('aShare').onclick = function () { if (needCache()) doShare(cache.pdfFile, curInv.numero); };
+  $('aShareImg').onclick = function () { if (needCache()) doShare(cache.imgFile, curInv.numero); };
+  $('aPdf').onclick = function () { if (needCache()) download(cache.name + '.pdf', cache.pdf); };
+  $('aPrint').onclick = function () { if (!needCache()) return; $('printImg').onload = function () { window.print(); }; $('printImg').src = cache.url; };
+  $('aCobro').onclick = registerCobro; $('aAnular').onclick = anular; $('aBack').onclick = function () { show('list'); };
+  $('sImport').onclick = function () { $('fileCat').value = ''; $('fileCat').click(); };
+  $('fileCat').onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    readFile(f, function (txt) {
+      var r = parseCatalog(txt);
+      if (r.errs.length) { infoBox('Catálogo no válido', r.errs.slice(0, 6).join('\n')); return; }
+      applyCatalog(r.cat, false).then(function () { renderSettings(); renderHeader(); });
+    });
+  };
+  $('sExport').onclick = exportRegistro; $('sBackup').onclick = backup;
+  $('sRestore').onclick = function () { $('fileBak').value = ''; $('fileBak').click(); };
+  $('fileBak').onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    readFile(f, function (txt) {
+      var o; try { o = JSON.parse(txt); } catch (e) { infoBox('Respaldo no válido', 'El archivo no se pudo leer.'); return; }
+      if (!o || o.v !== 1 || !Array.isArray(o.invoices)) { infoBox('Respaldo no válido', 'No es un respaldo de ION-Taller.'); return; }
+      confirmBox('Restaurar respaldo', 'Se reemplazarán TODOS los datos actuales (' + state.invoices.length + ' facturas) por los del respaldo (' + o.invoices.length + ' facturas). ¿Continuar?', 'Restaurar', true).then(function (ok) { if (ok) { state = o; if (saveState()) { toast('Respaldo restaurado'); renderSettings(); } } });
+    });
+  };
+  $('sDemo').onclick = function () {
+    var go = function () { applyCatalog(demoCatalog(), true).then(function () { renderSettings(); }); };
+    if (state.mode === 'REAL' && (state.invoices.length || state.catalog)) confirmBox('Datos de ejemplo', 'Ya tienes datos reales en la app. Cargar datos de ejemplo los REEMPLAZARÍA. Haz primero un respaldo.\n\n¿Reemplazar de todos modos?', 'Reemplazar', true).then(function (ok) { if (ok) { state = emptyState(); go(); } });
+    else { state.invoices = []; go(); }
+  };
+  $('sWipe').onclick = function () {
+    confirmBox('Borrar todo', 'Se borrarán TODAS las facturas y el catálogo de este teléfono. Esto no se puede deshacer (solo con un respaldo). ¿Continuar?', 'Continuar', true).then(function (ok) {
+      if (!ok) return;
+      openModal({ title: 'Confirma', body: '<p>Escribe <b>BORRAR</b> para confirmar:</p><input id="m_w" autocomplete="off">', buttons: [{ t: 'Cancelar', v: false }, { t: 'Borrar todo', v: true, danger: true, check: function () { return $('m_w').value.trim().toUpperCase() === 'BORRAR'; } }] }).then(function (ok2) {
+        if (ok2) { state = emptyState(); draft = newDraft(); saveState(); saveDraft(); toast('Datos borrados'); renderSettings(); }
+      });
+    });
+  };
+}
+
+bind(); renderHeader(); show('list');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function (e) { logErr('sw: ' + e.message); });
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(function (p) { window._persisted = p; }).catch(function () { });
+window.ION = { state: function () { return state; }, parseCatalog: parseCatalog, buildExport: buildExport, calcInv: calcInv };
+})();
+</script>
+</body>
+</html>
