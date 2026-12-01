@@ -1,5 +1,5 @@
 // ION-Taller - service worker (funciona sin conexion). Cambia CACHE en cada version.
-var CACHE = 'iontaller-v1.0.0';
+var CACHE = 'iontaller-v1.1.0';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', function (e) {

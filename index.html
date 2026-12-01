@@ -151,7 +151,7 @@ pre.diag{white-space:pre-wrap;font-size:12px;color:var(--muted);margin:0}
 <script>
 (function () {
 'use strict';
-var APP_VERSION = '1.0.0';
+var APP_VERSION = '1.1.0';
 var BIZ = { name: 'ION-Taller', phone: '+53 51062588' };
 var KEY = 'iontaller_data_v1', DKEY = 'iontaller_draft_v1';
 var errlog = [];
@@ -421,7 +421,7 @@ function renderLines() {
   $('matLines').innerHTML = h || '<p class="muted">Sin materiales.</p>';
   h = '';
   draft.eqs.forEach(function (l, i) {
-    h += '<div class="line"><div><b>' + esc(l.id) + '</b><small>' + esc(l.desc) + ' · ' + money(l.cuota) + ' por uso · número de usos →</small></div><input data-k="eq" data-i="' + i + '" inputmode="decimal" value="' + esc(l.usos) + '" aria-label="Usos"><button class="x" data-rm="eq" data-i="' + i + '" type="button" aria-label="Quitar">×</button></div>';
+    h += '<div class="line"><div><b>' + esc(l.id) + '</b><small>' + esc(l.desc) + ' · ' + money(l.cuota) + ' × factor (1 sencilla · 1.5 normal · 2.5 compleja) →</small></div><input data-k="eq" data-i="' + i + '" inputmode="decimal" value="' + esc(l.usos) + '" aria-label="Usos"><button class="x" data-rm="eq" data-i="' + i + '" type="button" aria-label="Quitar">×</button></div>';
   });
   $('eqLines').innerHTML = h || '<p class="muted">Sin equipos.</p>';
 }
@@ -448,7 +448,7 @@ function addMaterial() {
 }
 function addEquipo() {
   var cat = state.catalog; if (!cat || !cat.eqs.length) { toast('El catálogo no tiene equipos'); return; }
-  pickBox('Añadir equipo', cat.eqs, function (e) { return '<b>' + esc(e.id) + ' · ' + esc(e.desc) + '</b><span>' + money(e.cuota) + ' CUP por uso</span>'; }).then(function (id) {
+  pickBox('Añadir equipo', cat.eqs, function (e) { return '<b>' + esc(e.id) + ' · ' + esc(e.desc) + '</b><span>costo por uso: ' + money(e.cuota) + ' CUP (se multiplica por el factor)</span>'; }).then(function (id) {
     if (!id) return;
     var e = cat.eqs.filter(function (x) { return x.id === id; })[0], ex = draft.eqs.filter(function (x) { return x.id === id; })[0];
     if (ex) ex.usos = qtyTxt(toNum(ex.usos) + 1); else draft.eqs.push({ id: e.id, desc: e.desc, usos: '1', cuota: e.cuota });
